@@ -5,7 +5,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Kingsley Okpo</title>
-<meta name="description" content="Projects Kingsley Okpo has built at Shae AI, ExposeProfi, Delphi Education Hub, KiZush Constructions and Odomiterentals.">
+<meta name="description" content="Projects Kingsley Okpo has built at Shae AI, ExposeProfi, Delphi Education Hub, KiZush Constructions, Odomiterentals and ALX Africa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
     <p class="page-lede">Everything I've built, grouped by where I built it, newest first.</p>
 
     <div class="group" id="shae">
-      <div class="group-head"><h2>Shae AI / ph360</h2><span>AI Engineer · 2026 → now</span></div>
+      <div class="group-head"><h2>Shae AI / ph360</h2><span>AI &amp; Process Automation Engineer · 2026 → now</span></div>
       <ul class="plist">
         <li>
           <h3>Health Data Module <span class="note">owner</span></h3>
@@ -40,6 +40,10 @@
         <li>
           <h3>Sleep & Bedtime Routine <span class="note">owner</span></h3>
           <p>The sleep and bedtime routine modules, including the bedtime audio content pipeline, so that sleep and recovery guidance fits each user's rhythm.</p>
+        </li>
+        <li>
+          <h3>Revenue Operations Automation <span class="note">owner</span></h3>
+          <p>The automation layer across the whole Shae / ph360 family — 17 WordPress properties and funnels including shae.ai, ph360.me, healthtype.org and magic.university — operated from one centralised GoHighLevel dashboard. Sales attribution, referral attribution and end-to-end refund processing run in n8n and GoHighLevel with no manual intervention.</p>
         </li>
         <li id="ssot">
           <h3>SSOT ↔ Database Audit <span class="note">solo</span></h3>
@@ -57,13 +61,18 @@
     </div>
 
     <div class="group" id="exposeprofi">
-      <div class="group-head"><h2>ExposeProfi</h2><span>AI Automation Engineer · 2024 → now</span></div>
+      <div class="group-head"><h2>ExposeProfi</h2><span>AI Automation Engineer · 2024 → 2026</span></div>
       <ul class="plist">
+        <li id="leadradar">
+          <h3><a href="https://github.com/kingsley-sama/lead-rader">Lead Radar</a> <span class="note">solo</span></h3>
+          <p>Finds new-build property projects in Germany <b>before they go to market</b> and turns them into ranked sales leads. An eight-step pipeline crawls municipal planning pages, official journals and council OParl APIs, pulls every project out of the documents with OpenAI structured output, researches who is building it, checks whether marketing has already started, and enriches company contacts from Impressum pages. <b>26 cities, 1,482 projects, 153 clean leads</b> — 120 of them with a company email or phone.</p>
+          <p>The triage rules live in JSON and run without AI, deliberately kept separate from the model steps, and the sales team's spreadsheet review feeds straight back in so their verdicts override the classifier. Every step caches, so a re-run costs almost nothing, and every paid step has a dry-run. It respects robots.txt, skips sites that block crawlers rather than working around them, and never scrapes the property portals. Python 3 standard library only, with Supabase behind it.</p>
+        </li>
         <li>
           <h3><a href="https://revision.exposeprofi.de">Markup</a> <span class="note">solo</span></h3>
           <p>A client revision platform where clients pin comments and draw directly on renders through share links scoped to view, comment or draw, with no account needed. It has a versioned REST API built for n8n, SharePoint-triggered delivery, Teams notifications and a Playwright E2E suite.</p>
         </li>
-        <li>
+        <li id="intake">
           <h3>AI Project Intake <span class="note">automation team</span></h3>
           <p>An n8n workflow that pulls client email threads through Microsoft Graph, translates German correspondence with OpenAI, writes a structured brief and creates a ClickUp task per order. I designed the dry-run branch, the async callback contract, idempotent order claiming and the stale-job sweepers.</p>
         </li>
@@ -83,7 +92,7 @@
           <h3>PM Handover Workflow</h3>
           <p>Reads a departing PM's mailbox over OAuth and posts an AI summary of undocumented client decisions, plus a Markdown export of the thread.</p>
         </li>
-        <li>
+        <li id="email">
           <h3>Email Automation Pipelines</h3>
           <p>5+ n8n pipelines for clients in 4 countries, with dual-inbox management and better deliverability. They removed about <b>95% of manual email work</b>, saving 100+ hours a week.</p>
         </li>
@@ -96,6 +105,18 @@
         <li>
           <h3><a href="https://delphieduhub.com">delphieduhub.com</a> <span class="note">solo</span></h3>
           <p>The company website, with programme and tutor pages, pricing, online student registration and a readiness test that turns visitors into bootcamp applicants. Built with Next.js 16, React 19, Tailwind CSS 4, Framer Motion and Supabase.</p>
+        </li>
+        <li>
+          <h3>Prepper <span class="note">architect &amp; lead dev</span></h3>
+          <p>Our online test-taking product. The backend is a modular monolith in FastAPI with clear domain boundaries between testing, content, identity and analytics, over a 10,000+ question bank. Identity covers email and password plus Google, Apple and Facebook OAuth. AI-generated solutions and explanations run on LangChain tool calls, with Langfuse for tracing and evaluation of the output.</p>
+        </li>
+        <li>
+          <h3>Automation Infrastructure as Code <span class="note">owner</span></h3>
+          <p>Self-hosted n8n on Docker in AWS at <code>n8n.delphieduhub.com</code>, running <b>20+ production automations</b> across lead handling, content operations, student communication and internal reporting. Provisioning and teardown are automated with Terraform, configuration with Ansible, so environments stand up or come down on demand.</p>
+        </li>
+        <li>
+          <h3>Lead Capture, CRM &amp; Admin</h3>
+          <p>Prospective-lead automation across n8n, Airtable and the WhatsApp Business API feeding the marketing site, plus the internal admin dashboard and a lightweight CRM.</p>
         </li>
         <li>
           <h3>Bootcamp Launch & Operations</h3>
