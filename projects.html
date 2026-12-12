@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Kingsley Okpo</title>
+<meta name="description" content="Projects Kingsley Okpo has built at Shae AI, ExposeProfi, Delphi Education Hub, KiZush Constructions and Odomiterentals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <a class="logo" href="index.html" aria-label="Home">KO</a>
+      <a class="handle" href="index.html">kingsley.okpo</a>
+    </div>
+    <ul class="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+    </ul>
+    <button class="theme" id="theme" type="button"></button>
+  </aside>
+
+  <main id="top" class="measure">
+    <h1 class="page-title">Projects</h1>
+    <p class="page-lede">Everything I've built, grouped by where I built it, newest first.</p>
+
+    <div class="group" id="shae">
+      <div class="group-head"><h2>Shae AI / ph360</h2><span>AI Engineer · 2026 → now</span></div>
+      <ul class="plist">
+        <li>
+          <h3>Health Data Module <span class="note">owner</span></h3>
+          <p>Brings each user's health information into the profile the AI uses for context. It covers the health-data upload flow and the medications & supplements feature on the Core Shae Brain backend: data model, API endpoints, validation and record-accuracy rules.</p>
+        </li>
+        <li>
+          <h3>Sleep & Bedtime Routine <span class="note">owner</span></h3>
+          <p>The sleep and bedtime routine modules, including the bedtime audio content pipeline, so that sleep and recovery guidance fits each user's rhythm.</p>
+        </li>
+        <li id="ssot">
+          <h3>SSOT ↔ Database Audit <span class="note">solo</span></h3>
+          <p>A read-only audit pipeline driven by Claude Code that reconciled <b>43,500+ source rows</b> across 6 health modules against a 439-table PostgreSQL database. Every finding comes with SHA-256 provenance and CSV, JSON and SQL evidence. It showed that only 34% of the content had reached DEV, and engineering used it to prioritise data loads.</p>
+        </li>
+        <li>
+          <h3>Wearables & Shae AI Chat <span class="note">team</span></h3>
+          <p>Helped build the device-agnostic wearable module that brings device data into each user's profile, and the conversational chat that turns that context into guidance.</p>
+        </li>
+        <li>
+          <h3>Journal Migration & Lifestyle Profile</h3>
+          <p>Migrated users' food and fitness journals from the legacy backend without losing their history, and built the lifestyle nickname and profile feature. I also write two-page API handovers so the external front-end agency can integrate each module without back-and-forth.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group" id="exposeprofi">
+      <div class="group-head"><h2>ExposeProfi</h2><span>AI Automation Engineer · 2024 → now</span></div>
+      <ul class="plist">
+        <li>
+          <h3><a href="https://revision.exposeprofi.de">Markup</a> <span class="note">solo</span></h3>
+          <p>A client revision platform where clients pin comments and draw directly on renders through share links scoped to view, comment or draw, with no account needed. It has a versioned REST API built for n8n, SharePoint-triggered delivery, Teams notifications and a Playwright E2E suite.</p>
+        </li>
+        <li>
+          <h3>AI Project Intake <span class="note">automation team</span></h3>
+          <p>An n8n workflow that pulls client email threads through Microsoft Graph, translates German correspondence with OpenAI, writes a structured brief and creates a ClickUp task per order. I designed the dry-run branch, the async callback contract, idempotent order claiming and the stale-job sweepers.</p>
+        </li>
+        <li>
+          <h3>Operations Dashboard <span class="note">lead dev</span></h3>
+          <p>The central dashboard for orders, projects, PDF invoices, AI briefs, team management and activity logs. It's connected to the intake automation with a queue view, dry-run order previews and on-demand AI-brief jobs.</p>
+        </li>
+        <li id="proposal">
+          <h3>Proposal Generator <span class="note">solo</span></h3>
+          <p>Turns a guided form into a branded German proposal as a Word document, covering 21 service types with tiered pricing, VAT, discounts and auto-numbered offers. <b>Cut proposal prep time by 85%.</b></p>
+        </li>
+        <li>
+          <h3>Shared Supabase Database <span class="note">owner</span></h3>
+          <p>The single PostgreSQL database behind every internal tool and n8n workflow. I wrote the migrations, views and triggers that keep the tools in sync, and handle production repairs with check-first scripts that are safe to re-run.</p>
+        </li>
+        <li>
+          <h3>PM Handover Workflow</h3>
+          <p>Reads a departing PM's mailbox over OAuth and posts an AI summary of undocumented client decisions, plus a Markdown export of the thread.</p>
+        </li>
+        <li>
+          <h3>Email Automation Pipelines</h3>
+          <p>5+ n8n pipelines for clients in 4 countries, with dual-inbox management and better deliverability. They removed about <b>95% of manual email work</b>, saving 100+ hours a week.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <div class="group-head"><h2>Delphi Education Hub</h2><span>Co-Founder & Technical Lead · 2025 → now</span></div>
+      <ul class="plist">
+        <li>
+          <h3><a href="https://delphieduhub.com">delphieduhub.com</a> <span class="note">solo</span></h3>
+          <p>The company website, with programme and tutor pages, pricing, online student registration and a readiness test that turns visitors into bootcamp applicants. Built with Next.js 16, React 19, Tailwind CSS 4, Framer Motion and Supabase.</p>
+        </li>
+        <li>
+          <h3>Bootcamp Launch & Operations</h3>
+          <p>Launched and run in-person exam-prep bootcamps with my co-founders and tutors, covering content structure, tutor coordination and student onboarding.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <div class="group-head"><h2>KiZush Constructions</h2><span>Senior Software Engineer · 2025</span></div>
+      <ul class="plist">
+        <li>
+          <h3>Company Web Platform</h3>
+          <p>Led the design, development and deployment of the company's web platform, including deployment and DevOps on AWS.</p>
+        </li>
+        <li>
+          <h3>HR & Marketing Automation <span class="note">led a team of 4</span></h3>
+          <p>25+ workflows across email marketing, CRM and notifications, using n8n as the main platform and Zapier for quick connectors. <b>Cut manual marketing work by 80%.</b></p>
+        </li>
+        <li>
+          <h3>Newsletter Signup Automation</h3>
+          <p>Slack alerts, real-time Google Sheets dashboards, Google Forms lead capture and Apps Script sync jobs.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <div class="group-head"><h2>Odomiterentals</h2><span>Full-stack Developer · 2022 → 2025</span></div>
+      <ul class="plist">
+        <li>
+          <h3>Order Lifecycle Automation</h3>
+          <p>Webhook-triggered n8n and Make flows that branch by order stage, from confirmation to thank-you email, plus automated Google Sheets reports on completion rates and customer satisfaction.</p>
+        </li>
+        <li>
+          <h3>Stage-based Email Sequences <span class="note">supervised 3</span></h3>
+          <p>15+ email sequences matched to each stage of an order. <b>Cut customer-service workload by 70%.</b></p>
+        </li>
+      </ul>
+    </div>
+
+    <footer>
+      <span>© Kingsley Okpo</span>
+      <nav>
+        <a href="https://www.linkedin.com/in/kingsley-okpo/">LinkedIn</a>
+        <a href="mailto:kngsley2018@gmail.com">Email</a>
+      </nav>
+    </footer>
+  </main>
+</div>
+
+<button class="top" id="toTop" aria-label="Back to top">
+  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 3 L13 10 H1 Z" fill="currentColor"/></svg>
+</button>
+
+<script src="site.js?v=2"></script>
+</body>
+</html>
