@@ -12,9 +12,9 @@
     --on-accent: #fff;
     --canvas: #f3f3ef; --canvas-dot: #d3d3cc; --node: #ffffff; --node-line: #b4b6ba; --edge: #a5a7ab;
     --ok: #1f9d63;
-    --serif: "Newsreader", Georgia, serif;
-    --sans: "Inter", system-ui, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --serif: var(--font-newsreader), Georgia, serif;
+    --sans: var(--font-inter), system-ui, sans-serif;
+    --mono: var(--font-plex-mono), ui-monospace, monospace;
   }
   :root[data-theme="dark"] {
     --bg: #151617; --surface: #1b1d1f; --ink: #e9e8e3; --muted: #c6c7c2; --faint: #989a95; --rule: #2a2c2d;
@@ -36,6 +36,8 @@
   }
   a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   a:hover { text-decoration-thickness: 2px; }
+  /* Serif bold sits at 500: the heavier weights would reflow the body copy. */
+  b, strong { font-weight: 500; }
 
   .shell {
     max-width: 1120px;
