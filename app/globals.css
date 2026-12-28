@@ -236,3 +236,139 @@
     .hero { flex-direction: column-reverse; align-items: flex-start; gap: 18px; }
     img.avatar { width: 104px; height: 104px; padding: 4px; }
   }
+
+  /* Work with me page */
+  .wwm-section { margin-top: 52px; }
+  .wwm-section h2 { margin: 0 0 14px; }
+  .wwm-list { list-style: none; margin: 0; padding: 0; }
+  .wwm-list li { padding: 16px 0; border-bottom: 1px solid var(--rule); font: 16px/1.7 var(--sans); color: var(--muted); }
+  .wwm-list li:first-child { border-top: 1px solid var(--rule); }
+  .wwm-list b { display: block; color: var(--ink); font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+  .wwm-steps { counter-reset: step; }
+  .wwm-steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; }
+  .wwm-steps li::before { content: counter(step, decimal-leading-zero); font: 12px/2.4 var(--mono); color: var(--accent); }
+  .wwm-cta {
+    margin-top: 52px; padding: 28px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface);
+  }
+  .wwm-cta h2 { margin: 0 0 6px; }
+  .wwm-cta p { margin: 0 0 18px; color: var(--muted); }
+  .button {
+    display: inline-block; padding: 12px 20px; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent);
+    font: 600 15px/1 var(--sans); text-decoration: none;
+  }
+  .button:hover { text-decoration: none; filter: brightness(1.06); }
+
+  /* Video card */
+  .video-card { margin: 28px 0 0; }
+  .video-frame {
+    /* 16:9 to match the video; the thumbnail is cropped to fit, never stretched */
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    border-radius: 14px; background: var(--canvas);
+  }
+  .video-frame video { width: 100%; height: 100%; display: block; background: #000; }
+  .video-thumb {
+    all: unset; box-sizing: border-box; position: absolute; inset: 0; cursor: pointer;
+  }
+  .video-thumb:disabled { cursor: default; }
+  .video-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 14px; }
+  /* Fills the card edge to edge; cover crops instead of stretching, framed on the face */
+  .video-poster { object-fit: cover; object-position: 50% 15%; transition: transform .3s ease; }
+  .video-play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 64px; height: 64px; border-radius: 50%;
+    display: grid; place-items: center; padding-left: 3px;
+    /* Frosted white so the photo shows through */
+    background: rgba(255, 255, 255, .28); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .55);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25); transition: transform .2s ease, background .2s ease;
+  }
+  .video-thumb:hover:not(:disabled) .video-play { transform: translate(-50%, -50%) scale(1.08); background: rgba(255, 255, 255, .4); }
+  .video-thumb:hover:not(:disabled) .video-poster { transform: scale(1.02); }
+  .video-badge {
+    position: absolute; right: 14px; bottom: 12px;
+    font: 12px/1 var(--mono); color: var(--muted);
+    background: var(--bg); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 10px;
+  }
+  .video-badge:empty { display: none; }
+  .video-card figcaption { margin-top: 12px; font: 15px/1.6 var(--sans); color: var(--muted); }
+  .video-card figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+  @media (max-width: 760px) {
+    .video-play { width: 52px; height: 52px; }
+    .wwm-cta { padding: 22px; }
+  }
+
+  /* Homepage video card, between the hero and the bio */
+  .home-video .video-card { margin: 0 0 30px; }
+
+  /* Hero tags: what I automate. Desktop: under the name, avatar on the right.
+     Mobile: in the space beside the avatar. */
+  .hero {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px 24px;
+    grid-template-areas: "text avatar" "tags avatar";
+  }
+  .hero .hero-text { grid-area: text; align-self: end; }
+  .hero .avatar { grid-area: avatar; }
+  .hero-tags {
+    grid-area: tags; align-self: start; display: flex; flex-wrap: wrap; gap: 6px;
+    list-style: none; margin: 0; padding: 0;
+  }
+  .hero-tags li {
+    font: 12px/1 var(--mono); color: var(--muted);
+    background: var(--chip); border-radius: 999px; padding: 6px 10px; white-space: nowrap;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px 16px;
+      grid-template-areas: "avatar tags" "text text";
+    }
+    .hero-tags { align-self: center; }
+    /* The top bar already shows the name, so the hero drops it on mobile and keeps the job titles.
+       Visually hidden, not removed, so the page keeps its h1 for screen readers and search. */
+    .hero .eyebrow { margin: 0; }
+    .hero h1 {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+  }
+
+  /* Mobile rhythm: more air between the top-of-page blocks */
+  @media (max-width: 760px) {
+    .shell { gap: 34px; }
+    .hero { gap: 26px 18px; margin-bottom: 34px; }
+    .hero-tags { gap: 8px; }
+    .home-video .video-card { margin-bottom: 44px; }
+    .video-card figcaption { margin-top: 14px; }
+    .bio p { margin: 0 0 1.3em; }
+  }
+
+  /* Apple-style scroll reveal: content glides up and fades in with a long, soft ease-out.
+     The selector list matches REVEAL_SELECTOR in components/ScrollReveal.tsx. */
+  html.reveal-on :where(
+    .hero .eyebrow, .hero h1, .hero .avatar, .hero-tags li, .video-card, .bio > p, .wf, .featured,
+    main > section > h2, .section-head, .dated li, .pair article, .page-title, .page-lede,
+    .group-head, .plist li, .wwm-section h2, .wwm-list li, .wwm-cta, main > footer
+  ) {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity .9s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms),
+      transform 1.1s cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms);
+  }
+  /* Big media eases up from slightly smaller, like a product shot */
+  html.reveal-on :where(.video-card, .wf) { transform: translate3d(0, 40px, 0) scale(.94); }
+  html.reveal-on :where(.hero .avatar) { transform: scale(.9); }
+  html.reveal-on :where(.hero-tags li) { transform: translate3d(0, 10px, 0); }
+  html.reveal-on .revealed { opacity: 1; transform: none; }
+
+  /* The workflow always scales to fit its box, at any screen width, instead of scrolling sideways.
+     Text sizes are in diagram units, so once the diagram gets narrow they're nudged up to stay readable. */
+  .wf-scroll { overflow-x: visible; container-type: inline-size; }
+  .wf-svg { min-width: 0; }
+  @container (max-width: 560px) {
+    .wf-svg .name { font-size: 14px; }
+    .wf-svg .sub { font-size: 11.5px; }
+    .wf-svg .agent-name { font-size: 15px; }
+    .wf-svg .agent-sub { font-size: 11.5px; }
+  }

@@ -8,6 +8,7 @@ export default function Sidebar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const onProjects = pathname.startsWith("/projects");
+  const onWork = pathname.startsWith("/work-with-me");
 
   return (
     <aside className="side">
@@ -39,6 +40,15 @@ export default function Sidebar() {
             aria-current={onProjects ? "page" : undefined}
           >
             Projects
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/work-with-me"
+            className={onWork ? "active" : undefined}
+            aria-current={onWork ? "page" : undefined}
+          >
+            Work with me
           </Link>
         </li>
       </ul>

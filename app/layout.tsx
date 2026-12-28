@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
 import BackToTop from "@/components/BackToTop";
+import ScrollReveal from "@/components/ScrollReveal";
 import Sidebar from "@/components/Sidebar";
 import "./globals.css";
 
@@ -33,8 +34,12 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint so a stored dark theme never flashes light.
+// It also switches on the scroll-reveal styles (unless the visitor prefers reduced motion),
+// and switches them off again if ScrollReveal hasn't started within 2.5s, so content can't stay hidden.
 const themeScript =
-  "try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}";
+  "try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}" +
+  "try{var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('reveal-on');" +
+  "setTimeout(function(){if(!window.__reveal)r.classList.remove('reveal-on')},2500)}}catch(e){}";
 
 export default function RootLayout({
   children,
@@ -53,6 +58,7 @@ export default function RootLayout({
           {children}
         </div>
         <BackToTop />
+        <ScrollReveal />
       </body>
     </html>
   );

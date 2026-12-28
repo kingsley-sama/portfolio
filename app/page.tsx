@@ -1,8 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
+import VideoCard from "@/components/VideoCard";
 import WorkflowDiagram from "@/components/WorkflowDiagram";
 import { experience } from "@/data/experience";
+
+const automationTypes = [
+  "Web apps",
+  "Websites",
+  "HR automation",
+  "Payroll",
+  "Invoicing",
+  "CRM & sales pipelines",
+  "Client onboarding",
+  "AI agents",
+];
 
 export default function Home() {
   return (
@@ -23,6 +35,19 @@ export default function Home() {
             width={160}
             height={160}
             priority
+          />
+          <ul className="hero-tags" aria-label="What I automate">
+            {automationTypes.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="home-video">
+          <VideoCard
+            poster="/img/kingsley.jpg"
+            title="What I do, in 90 seconds"
+            caption="Who I work with and how an automation goes from idea to running."
           />
         </div>
 
