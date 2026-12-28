@@ -45,7 +45,6 @@ export default function Home() {
 
         <div className="home-video">
           <VideoCard
-            poster="/img/kingsley.jpg"
             title="What I do, in 90 seconds"
             caption="Who I work with and how an automation goes from idea to running."
           />
