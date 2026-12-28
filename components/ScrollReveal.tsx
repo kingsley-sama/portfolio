@@ -11,6 +11,7 @@ export const REVEAL_SELECTOR = [
   ".hero .avatar",
   ".hero-tags li",
   ".video-card",
+  ".contact-form-wrap",
   ".bio > p",
   ".wf",
   ".featured",

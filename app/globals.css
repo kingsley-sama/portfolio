@@ -253,11 +253,13 @@
   .wwm-cta h2 { margin: 0 0 6px; }
   .wwm-cta p { margin: 0 0 18px; color: var(--muted); }
   .button {
-    display: inline-block; padding: 12px 20px; border-radius: 999px;
-    background: var(--accent); color: var(--on-accent);
-    font: 600 15px/1 var(--sans); text-decoration: none;
+    display: inline-block; padding: 13px 22px; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--ink); color: var(--bg);
+    font: 500 14px/1 var(--sans); letter-spacing: -.005em; text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
   }
-  .button:hover { text-decoration: none; filter: brightness(1.06); }
+  .button:hover { text-decoration: none; background: var(--muted); }
+  .button:active { transform: scale(.98); }
 
   /* Video card */
   .video-card { margin: 28px 0 0; }
@@ -346,7 +348,7 @@
   /* Apple-style scroll reveal: content glides up and fades in with a long, soft ease-out.
      The selector list matches REVEAL_SELECTOR in components/ScrollReveal.tsx. */
   html.reveal-on :where(
-    .hero .eyebrow, .hero h1, .hero .avatar, .hero-tags li, .video-card, .bio > p, .wf, .featured,
+    .hero .eyebrow, .hero h1, .hero .avatar, .hero-tags li, .video-card, .contact-form-wrap, .bio > p, .wf, .featured,
     main > section > h2, .section-head, .dated li, .pair article, .page-title, .page-lede,
     .group-head, .plist li, .wwm-section h2, .wwm-list li, .wwm-cta, main > footer
   ) {
@@ -372,3 +374,37 @@
     .wf-svg .agent-name { font-size: 15px; }
     .wf-svg .agent-sub { font-size: 11.5px; }
   }
+
+  /* Contact form (Work with me): ruled rows like the experience list,
+     mono labels on the left, serif answers on the right, no boxes. */
+  .contact-form-wrap { margin-top: 36px; scroll-margin-top: 24px; }
+  .contact-form { display: grid; gap: 22px; position: relative; }
+  .contact-form .kicker { margin: 0; }
+  .cf-fields { border-top: 1px solid var(--ink); }
+  .cf-fields label {
+    display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline;
+    padding: 14px 0; border-bottom: 1px solid var(--rule); transition: border-color .25s ease;
+  }
+  .cf-fields label:focus-within { border-bottom-color: var(--ink); }
+  .cf-fields label > span { font: 12px/1.6 var(--mono); color: var(--faint); transition: color .25s ease; }
+  .cf-fields label:focus-within > span { color: var(--ink); }
+  .cf-fields label em { font-style: normal; }
+  .contact-form input:not(.cf-trap), .contact-form textarea {
+    font: 19px/1.45 var(--serif); color: var(--ink); background: none;
+    border: 0; border-radius: 0; padding: 0; margin: 0; width: 100%; outline: none;
+  }
+  .contact-form textarea { resize: vertical; min-height: 112px; display: block; }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--faint); opacity: .7; }
+  .cf-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .cf-note { margin: 0; font: 12px/1.6 var(--mono); color: var(--faint); flex: 1; min-width: 200px; }
+  .cf-note a { color: var(--ink); }
+  @media (max-width: 760px) {
+    .cf-fields label { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
+  }
+
+  .cf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .contact-form .button:disabled { opacity: .6; cursor: progress; }
+  .cf-error { color: var(--accent); }
+  .cf-done { border-top: 1px solid var(--ink); padding-top: 22px; }
+  .cf-done h2 { font: 500 clamp(30px, 4.6vw, 40px)/1.08 var(--serif); letter-spacing: -.03em; margin: 0; }
+  .contact-form textarea.cf-short { min-height: 72px; }

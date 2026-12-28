@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/SiteFooter";
-import VideoCard from "@/components/VideoCard";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Work with me · Kingsley Okpo",
@@ -52,11 +52,7 @@ export default function WorkWithMePage() {
         and connect all their tools using AI.
       </p>
 
-      <VideoCard
-        poster="/img/kingsley.jpg"
-        title="What I do, in 90 seconds"
-        caption="Who I work with and how an automation goes from idea to running."
-      />
+      <ContactForm />
 
       <section className="wwm-section">
         <h2>What I automate</h2>
@@ -98,7 +94,7 @@ export default function WorkWithMePage() {
       <section className="wwm-cta">
         <h2>Got work that should run itself?</h2>
         <p>Tell me what&apos;s taking up your team&apos;s time and I&apos;ll tell you what can be automated.</p>
-        <a className="button" href="mailto:kngsley2018@gmail.com?subject=Automation%20enquiry">
+        <a className="button" href="#contact">
           Get in touch
         </a>
       </section>
