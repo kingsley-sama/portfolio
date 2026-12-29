@@ -27,15 +27,16 @@ export const groups: ProjectGroup[] = [
         note: "owner",
         body: [
           <>
-            The automation layer across the whole Shae / ph360 family — 17 live client-facing
-            properties and funnels including shae.ai, ph360.me, healthtype.org and
-            magic.university — operated from one centralised GoHighLevel dashboard. Sales
+            The automation layer across Shae&apos;s family of health brands — 17 live
+            customer-facing websites and sales funnels including shae.ai, ph360.me,
+            healthtype.org and magic.university — operated from one centralised GoHighLevel
+            dashboard. Sales
             attribution, referral attribution, end-to-end refunds, the storefront, embedded
             checkout and inventory sync run in n8n and GoHighLevel with no manual
             intervention.
           </>,
           <>
-            I&apos;m the first line of support for it. I monitor the estate, trace each failure
+            I&apos;m the first line of support for it. I monitor all 17 sites, trace each failure
             to its root cause — a GoHighLevel setting, a connected tool or a genuine product
             bug — then fix and rebuild the workflow so the same issue stops coming back.
           </>,

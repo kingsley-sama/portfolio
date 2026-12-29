@@ -55,7 +55,7 @@ export default function Home() {
             I build and run automation for a living. At{" "}
             <Link href="/projects#shae">Shae AI</Link>, a personalised health and longevity
             app used in 140 countries, I run the automation layer across the company&apos;s
-            17 sales and service properties — pipelines, refunds, sales attribution and
+            17 websites and sales funnels — pipelines, refunds, sales attribution and
             referral attribution, all handled end to end in n8n and GoHighLevel from one
             centralised dashboard. I&apos;m also on the AI development team, where I own the
             health-data, sleep and bedtime routine modules, and I helped build the wearable
