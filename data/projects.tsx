@@ -45,15 +45,21 @@ export const groups: ProjectGroup[] = [
         ],
       },
       {
-        name: "Revenue Operations Automation",
+        name: "Live Platform Support & Revenue Operations",
         note: "owner",
         body: [
           <>
-            The automation layer across the whole Shae / ph360 family — 17 WordPress
+            The automation layer across the whole Shae / ph360 family — 17 live client-facing
             properties and funnels including shae.ai, ph360.me, healthtype.org and
             magic.university — operated from one centralised GoHighLevel dashboard. Sales
-            attribution, referral attribution and end-to-end refund processing run in n8n and
-            GoHighLevel with no manual intervention.
+            attribution, referral attribution, end-to-end refunds, the storefront, embedded
+            checkout and inventory sync run in n8n and GoHighLevel with no manual
+            intervention.
+          </>,
+          <>
+            I&apos;m the first line of support for it. I monitor the estate, trace each failure
+            to its root cause — a GoHighLevel setting, a connected tool or a genuine product
+            bug — then fix and rebuild the workflow so the same issue stops coming back.
           </>,
         ],
       },
@@ -66,8 +72,8 @@ export const groups: ProjectGroup[] = [
             A read-only audit pipeline driven by Claude Code that reconciled{" "}
             <b>43,500+ source rows</b> across 6 health modules against a 439-table PostgreSQL
             database. Every finding comes with SHA-256 provenance and CSV, JSON and SQL
-            evidence. It showed that only 34% of the content had reached DEV, and engineering
-            used it to prioritise data loads.
+            evidence. It showed that only 34% of the content had loaded correctly, even though
+            every load had reported success, and engineering used it to prioritise fixes.
           </>,
         ],
       },
@@ -146,8 +152,10 @@ export const groups: ProjectGroup[] = [
           <>
             An n8n workflow that pulls client email threads through Microsoft Graph,
             translates German correspondence with OpenAI, writes a structured brief and
-            creates a ClickUp task per order. I designed the dry-run branch, the async
-            callback contract, idempotent order claiming and the stale-job sweepers.
+            creates a ClickUp task per order. When retries started producing duplicate
+            orders, I fixed it with idempotent order claiming, an explicit async callback
+            contract and stale-job sweepers, so failures became visible instead of silent. I
+            also designed the dry-run branch.
           </>,
         ],
       },
@@ -186,6 +194,25 @@ export const groups: ProjectGroup[] = [
         ],
       },
       {
+        name: "Stakeholder Support Loop",
+        note: "owner",
+        body: [
+          <>
+            I was the single technical point of contact for every internal tool across
+            operations, sales and project management in three countries. Every week I walked
+            the project managers through the tools, answered questions and took their
+            feedback. Change requests came back to me with a one-day turnaround, and anything
+            I could answer straight away got a reply in under 15 minutes.
+          </>,
+          <>
+            I wrote the documentation the team worked from, including Claude artifacts and
+            walkthroughs written for non-technical readers. I also onboarded staff and
+            external service providers onto every workflow and trained them, so adoption held
+            after launch.
+          </>,
+        ],
+      },
+      {
         name: "PM Handover Workflow",
         body: [
           <>
@@ -209,7 +236,7 @@ export const groups: ProjectGroup[] = [
   },
   {
     org: "Delphi Education Hub",
-    meta: "Co-Founder & Technical Lead · 2025 → now",
+    meta: "Co-Founder, Technical Lead & Client Experience · 2025 → now",
     projects: [
       {
         name: "delphieduhub.com",
@@ -260,6 +287,16 @@ export const groups: ProjectGroup[] = [
         ],
       },
       {
+        name: "Client Experience",
+        body: [
+          <>
+            Alongside the technical work, I join calls with prospective clients to understand
+            what they need, answer their questions and help close them, then stay with them
+            through onboarding.
+          </>,
+        ],
+      },
+      {
         name: "Bootcamp Launch & Operations",
         body: [
           <>
@@ -276,10 +313,12 @@ export const groups: ProjectGroup[] = [
     projects: [
       {
         name: "Company Web Platform",
+        note: "lead",
         body: [
           <>
-            Led the design, development and deployment of the company&apos;s web platform,
-            including deployment and DevOps on AWS.
+            Led the design, development and deployment of the company&apos;s web platform
+            (kizushconstruction.ca), including DevOps on AWS, working directly with the client
+            through scoping, build and revisions.
           </>,
         ],
       },
@@ -325,6 +364,40 @@ export const groups: ProjectGroup[] = [
           <>
             15+ email sequences matched to each stage of an order.{" "}
             <b>Cut customer-service workload by 70%.</b>
+          </>,
+        ],
+      },
+    ],
+  },  {
+    org: "ALX Africa",
+    meta: "Software Engineer · 2021 → 2024",
+    projects: [
+      {
+        name: "E-learning Platform Backend",
+        body: [
+          <>
+            A Flask backend for an e-learning platform, covering authentication, relational
+            data modelling and database management in MySQL, deployed behind Nginx on Linux.
+          </>,
+        ],
+      },
+    ],
+  },
+  {
+    id: "freelance",
+    org: "Freelance client work",
+    meta: "Websites, won and delivered end to end",
+    projects: [
+      {
+        name: "Client Websites",
+        note: "solo",
+        body: [
+          <>
+            I win these clients myself through outreach, run the requirements conversation,
+            build the site and handle revisions directly with the client. Recent work includes
+            the KiZush Constructions web platform (deployed on AWS), the Delphi Education Hub
+            site (Next.js, React, Tailwind CSS and Supabase) and paulalmajo.com, delivered end
+            to end.
           </>,
         ],
       },

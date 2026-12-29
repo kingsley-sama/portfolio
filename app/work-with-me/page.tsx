@@ -27,6 +27,25 @@ const services = [
   },
 ];
 
+const standards = [
+  {
+    title: "Fast replies",
+    body: "Under 15 minutes on anything I can answer straight away, and a one-day turnaround on feature and change requests.",
+  },
+  {
+    title: "Nothing ships untested",
+    body: "Dry-run previews and review queues let you see what an automation will do before it touches a live account.",
+  },
+  {
+    title: "You always know what happened",
+    body: "When something breaks I find the root cause, fix it, and tell the people affected in plain language.",
+  },
+  {
+    title: "Written for your team",
+    body: "Weekly walkthroughs, documentation and training for the non-technical people who use what I build.",
+  },
+];
+
 const steps = [
   {
     title: "Audit",
@@ -89,6 +108,18 @@ export default function WorkWithMePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="wwm-section">
+        <h2>What you can expect</h2>
+        <ul className="wwm-list">
+          {standards.map((s) => (
+            <li key={s.title}>
+              <b>{s.title}</b>
+              {s.body}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="wwm-cta">

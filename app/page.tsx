@@ -76,21 +76,33 @@ export default function Home() {
 
           <p>
             Before that, I led a team of four automation specialists at KiZush Constructions
-            in Canada, and built order and customer-communication systems for Odomiterentals
-            in the US. I also co-founded{" "}
+            in Canada and built the company&apos;s web platform, and built order and
+            customer-communication systems for Odomiterentals in the US. I also co-founded{" "}
             <a href="https://delphieduhub.com">Delphi Education Hub</a> in Lagos, where I own
             the technology: self-hosted n8n infrastructure on AWS running 20+ production
             automations, provisioned with Terraform and Ansible, and <b>Prepper</b>, our
             online test-taking product — a FastAPI modular monolith with a 10,000+ question
             bank, OAuth identity, and LangChain and Langfuse behind its AI-generated
-            explanations.
+            explanations. I also work the client side there: joining calls with prospective
+            clients, answering their questions and staying with them through onboarding.
           </p>
 
           <p>
-            I care about software that keeps working when things go wrong. That means
-            idempotent processing, dry-run modes, async callbacks and sweepers that clean up
-            stuck jobs, plus documentation good enough that other people can build on what
-            I&apos;ve made. Here&apos;s what that looks like in practice:
+            I&apos;m usually the person people come to when an integration breaks. I work out
+            whether the fault is a setting, a connected tool or the product itself, fix it,
+            and tell the people affected what happened. I reply in under 15 minutes to
+            anything I can answer straight away, and turn around feature and change requests
+            in a day. Every week I walk the non-technical people who use my tools through
+            what I&apos;ve built, take their feedback and ship the changes.
+          </p>
+
+          <p>
+            I care about software that keeps working when things go wrong. Nothing ships to a
+            live account untested: dry-run previews, review queues, idempotent processing and
+            sweepers that clean up stuck jobs, plus documentation good enough that other
+            people can build on what I&apos;ve made. I use AI every day to multiply that work:
+            MCP connections, agent harnesses and Claude Code take the repetitive parts off my
+            plate. Here&apos;s what that looks like in practice:
           </p>
         </div>
       </div>
@@ -104,8 +116,10 @@ export default function Home() {
         </p>
 
         <p>
-          I studied Pure Mathematics at the University of Lagos and completed ALX&apos;s
-          Software Engineering programme. I&apos;m based in Lagos and work remotely with
+          Alongside my roles I win and deliver client websites as a freelancer, handling the
+          outreach, scoping, build and revisions directly with each client. I studied Pure
+          Mathematics at the University of Lagos and completed ALX&apos;s Software Engineering
+          programme. I&apos;m based in Lagos and work remotely with
           teams in Europe, North America and APAC.
         </p>
       </div>
