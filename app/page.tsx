@@ -75,16 +75,21 @@ export default function Home() {
           </p>
 
           <p>
-            Before that, I led a team of four automation specialists at KiZush Constructions
-            in Canada and built the company&apos;s web platform, and built order and
-            customer-communication systems for Odomiterentals in the US. I also co-founded{" "}
-            <a href="https://delphieduhub.com">Delphi Education Hub</a> in Lagos, where I own
-            the technology: self-hosted n8n infrastructure on AWS running 20+ production
-            automations, provisioned with Terraform and Ansible, and <b>Prepper</b>, our
-            online test-taking product — a FastAPI modular monolith with a 10,000+ question
-            bank, OAuth identity, and LangChain and Langfuse behind its AI-generated
-            explanations. I also work the client side there: joining calls with prospective
-            clients, answering their questions and staying with them through onboarding.
+            I also co-founded{" "}
+            <a href="https://delphieduhub.com">Delphi Education Hub</a> in Lagos. I work the
+            client side there, joining calls with prospective clients, answering their
+            questions and staying with them through onboarding, and I own the technology:
+            the client-facing platform, self-hosted n8n infrastructure on AWS running 20+
+            production automations, provisioned with Terraform and Ansible, and <b>Prepper</b>,
+            our online test-taking product — a FastAPI modular monolith with a 10,000+
+            question bank, OAuth identity, and LangChain and Langfuse behind its AI-generated
+            explanations.
+          </p>
+
+          <p>
+            Before that, I built and led the web platform at KiZush Constructions in Canada,
+            where I also led a team of four automation specialists, and built order and
+            customer-communication systems for Odomiterentals in the US.
           </p>
 
           <p>
@@ -164,22 +169,22 @@ export default function Home() {
         <div className="pair">
           <article>
             <h3>
-              <a href="https://revision.exposeprofi.de">Markup</a>
-            </h3>
-            <p>
-              A client revision platform where clients pin comments and draw directly on
-              renders through share links, with no account needed. Its REST API lets n8n run
-              the whole review cycle.
-            </p>
-          </article>
-          <article>
-            <h3>
               <Link href="/projects#email">Email Automation Pipelines</Link>
             </h3>
             <p>
               5+ n8n pipelines running for clients in 4 countries, with dual-inbox management
               and deliverability handling. They removed about 95% of the manual email work,
               saving 100+ hours a week.
+            </p>
+          </article>
+          <article>
+            <h3>
+              <a href="https://revision.exposeprofi.de">Markup</a>
+            </h3>
+            <p>
+              A client revision platform where clients pin comments and draw directly on
+              renders through share links, with no account needed. Its REST API lets n8n run
+              the whole review cycle.
             </p>
           </article>
         </div>

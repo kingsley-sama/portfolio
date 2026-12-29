@@ -23,28 +23,6 @@ export const groups: ProjectGroup[] = [
     meta: "AI & Process Automation Engineer · 2026 → now",
     projects: [
       {
-        name: "Health Data Module",
-        note: "owner",
-        body: [
-          <>
-            Brings each user&apos;s health information into the profile the AI uses for
-            context. It covers the health-data upload flow and the medications &amp;
-            supplements feature on the Core Shae Brain backend: data model, API endpoints,
-            validation and record-accuracy rules.
-          </>,
-        ],
-      },
-      {
-        name: "Sleep & Bedtime Routine",
-        note: "owner",
-        body: [
-          <>
-            The sleep and bedtime routine modules, including the bedtime audio content
-            pipeline, so that sleep and recovery guidance fits each user&apos;s rhythm.
-          </>,
-        ],
-      },
-      {
         name: "Live Platform Support & Revenue Operations",
         note: "owner",
         body: [
@@ -78,6 +56,28 @@ export const groups: ProjectGroup[] = [
         ],
       },
       {
+        name: "Health Data Module",
+        note: "owner",
+        body: [
+          <>
+            Brings each user&apos;s health information into the profile the AI uses for
+            context. It covers the health-data upload flow and the medications &amp;
+            supplements feature on the Core Shae Brain backend: data model, API endpoints,
+            validation and record-accuracy rules.
+          </>,
+        ],
+      },
+      {
+        name: "Sleep & Bedtime Routine",
+        note: "owner",
+        body: [
+          <>
+            The sleep and bedtime routine modules, including the bedtime audio content
+            pipeline, so that sleep and recovery guidance fits each user&apos;s rhythm.
+          </>,
+        ],
+      },
+      {
         name: "Wearables & Shae AI Chat",
         note: "team",
         body: [
@@ -106,6 +106,73 @@ export const groups: ProjectGroup[] = [
     org: "ExposeProfi",
     meta: "AI Automation Engineer · 2024 → 2026",
     projects: [
+      {
+        name: "Stakeholder Support Loop",
+        note: "owner",
+        body: [
+          <>
+            I was the single technical point of contact for every internal tool across
+            operations, sales and project management in three countries. Every week I walked
+            the project managers through the tools, answered questions and took their
+            feedback. Change requests came back to me with a one-day turnaround, and anything
+            I could answer straight away got a reply in under 15 minutes.
+          </>,
+          <>
+            I wrote the documentation the team worked from, including Claude artifacts and
+            walkthroughs written for non-technical readers. I also onboarded staff and
+            external service providers onto every workflow and trained them, so adoption held
+            after launch.
+          </>,
+        ],
+      },
+      {
+        id: "intake",
+        name: "AI Project Intake",
+        note: "automation team",
+        body: [
+          <>
+            An n8n workflow that pulls client email threads through Microsoft Graph,
+            translates German correspondence with OpenAI, writes a structured brief and
+            creates a ClickUp task per order. When retries started producing duplicate
+            orders, I fixed it with idempotent order claiming, an explicit async callback
+            contract and stale-job sweepers, so failures became visible instead of silent. I
+            also designed the dry-run branch.
+          </>,
+        ],
+      },
+      {
+        name: "Operations Dashboard",
+        note: "lead dev",
+        body: [
+          <>
+            The central dashboard for orders, projects, PDF invoices, AI briefs, team
+            management and activity logs. It&apos;s connected to the intake automation with a
+            queue view, dry-run order previews and on-demand AI-brief jobs.
+          </>,
+        ],
+      },
+      {
+        name: "Shared Supabase Database",
+        note: "owner",
+        body: [
+          <>
+            The single PostgreSQL database behind every internal tool and n8n workflow. I
+            wrote the migrations, views and triggers that keep the tools in sync, and handle
+            production repairs with check-first scripts that are safe to re-run.
+          </>,
+        ],
+      },
+      {
+        id: "email",
+        name: "Email Automation Pipelines",
+        body: [
+          <>
+            5+ n8n pipelines for clients in 4 countries, with dual-inbox management and better
+            deliverability. They removed about <b>95% of manual email work</b>, saving 100+
+            hours a week.
+          </>,
+        ],
+      },
       {
         id: "leadradar",
         name: "Lead Radar",
@@ -145,32 +212,6 @@ export const groups: ProjectGroup[] = [
         ],
       },
       {
-        id: "intake",
-        name: "AI Project Intake",
-        note: "automation team",
-        body: [
-          <>
-            An n8n workflow that pulls client email threads through Microsoft Graph,
-            translates German correspondence with OpenAI, writes a structured brief and
-            creates a ClickUp task per order. When retries started producing duplicate
-            orders, I fixed it with idempotent order claiming, an explicit async callback
-            contract and stale-job sweepers, so failures became visible instead of silent. I
-            also designed the dry-run branch.
-          </>,
-        ],
-      },
-      {
-        name: "Operations Dashboard",
-        note: "lead dev",
-        body: [
-          <>
-            The central dashboard for orders, projects, PDF invoices, AI briefs, team
-            management and activity logs. It&apos;s connected to the intake automation with a
-            queue view, dry-run order previews and on-demand AI-brief jobs.
-          </>,
-        ],
-      },
-      {
         id: "proposal",
         name: "Proposal Generator",
         note: "solo",
@@ -183,52 +224,11 @@ export const groups: ProjectGroup[] = [
         ],
       },
       {
-        name: "Shared Supabase Database",
-        note: "owner",
-        body: [
-          <>
-            The single PostgreSQL database behind every internal tool and n8n workflow. I
-            wrote the migrations, views and triggers that keep the tools in sync, and handle
-            production repairs with check-first scripts that are safe to re-run.
-          </>,
-        ],
-      },
-      {
-        name: "Stakeholder Support Loop",
-        note: "owner",
-        body: [
-          <>
-            I was the single technical point of contact for every internal tool across
-            operations, sales and project management in three countries. Every week I walked
-            the project managers through the tools, answered questions and took their
-            feedback. Change requests came back to me with a one-day turnaround, and anything
-            I could answer straight away got a reply in under 15 minutes.
-          </>,
-          <>
-            I wrote the documentation the team worked from, including Claude artifacts and
-            walkthroughs written for non-technical readers. I also onboarded staff and
-            external service providers onto every workflow and trained them, so adoption held
-            after launch.
-          </>,
-        ],
-      },
-      {
         name: "PM Handover Workflow",
         body: [
           <>
             Reads a departing PM&apos;s mailbox over OAuth and posts an AI summary of
             undocumented client decisions, plus a Markdown export of the thread.
-          </>,
-        ],
-      },
-      {
-        id: "email",
-        name: "Email Automation Pipelines",
-        body: [
-          <>
-            5+ n8n pipelines for clients in 4 countries, with dual-inbox management and better
-            deliverability. They removed about <b>95% of manual email work</b>, saving 100+
-            hours a week.
           </>,
         ],
       },
@@ -238,6 +238,16 @@ export const groups: ProjectGroup[] = [
     org: "Delphi Education Hub",
     meta: "Co-Founder, Technical Lead & Client Experience · 2025 → now",
     projects: [
+      {
+        name: "Client Experience",
+        body: [
+          <>
+            Alongside the technical work, I join calls with prospective clients to understand
+            what they need, answer their questions and help close them, then stay with them
+            through onboarding.
+          </>,
+        ],
+      },
       {
         name: "delphieduhub.com",
         href: "https://delphieduhub.com",
@@ -251,15 +261,12 @@ export const groups: ProjectGroup[] = [
         ],
       },
       {
-        name: "Prepper",
-        note: "architect & lead dev",
+        name: "Lead Capture, CRM & Admin",
         body: [
           <>
-            Our online test-taking product. The backend is a modular monolith in FastAPI with
-            clear domain boundaries between testing, content, identity and analytics, over a
-            10,000+ question bank. Identity covers email and password plus Google, Apple and
-            Facebook OAuth. AI-generated solutions and explanations run on LangChain tool
-            calls, with Langfuse for tracing and evaluation of the output.
+            Prospective-lead automation across n8n, Airtable and the WhatsApp Business API
+            feeding the marketing site, plus the internal admin dashboard and a lightweight
+            CRM.
           </>,
         ],
       },
@@ -277,22 +284,15 @@ export const groups: ProjectGroup[] = [
         ],
       },
       {
-        name: "Lead Capture, CRM & Admin",
+        name: "Prepper",
+        note: "architect & lead dev",
         body: [
           <>
-            Prospective-lead automation across n8n, Airtable and the WhatsApp Business API
-            feeding the marketing site, plus the internal admin dashboard and a lightweight
-            CRM.
-          </>,
-        ],
-      },
-      {
-        name: "Client Experience",
-        body: [
-          <>
-            Alongside the technical work, I join calls with prospective clients to understand
-            what they need, answer their questions and help close them, then stay with them
-            through onboarding.
+            Our online test-taking product. The backend is a modular monolith in FastAPI with
+            clear domain boundaries between testing, content, identity and analytics, over a
+            10,000+ question bank. Identity covers email and password plus Google, Apple and
+            Facebook OAuth. AI-generated solutions and explanations run on LangChain tool
+            calls, with Langfuse for tracing and evaluation of the output.
           </>,
         ],
       },
