@@ -45,8 +45,12 @@ export default function Home() {
 
         <div className="home-video">
           <VideoCard
-            title="What I do, in 90 seconds"
-            caption="Who I work with and how an automation goes from idea to running."
+            src="https://pub-dfc9eb1ee657415ba68be222630def9a.r2.dev/fidioai/01-intro/intro-landscape.mp4"
+            webm="https://pub-dfc9eb1ee657415ba68be222630def9a.r2.dev/fidioai/01-intro/intro-landscape.webm"
+            poster="/img/intro-poster.jpg"
+            duration="0:41"
+            title="What I do, in 40 seconds"
+            caption="The manual work I find in a business, how I automate it, and why I stay with the team until they run it."
           />
         </div>
 

@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useState } from "react";
 
 type Props = {
-  /** Path to an mp4 in /public (e.g. "/video/intro.mp4"). Leave out until the video exists. */
+  /** URL of the mp4 (in /public or on a CDN). Leave out until the video exists. */
   src?: string;
+  /** Optional smaller WebM version; browsers that support it load it instead of the mp4. */
+  webm?: string;
   /** Image for the thumbnail. Leave out to use the designed workflow cover. */
   poster?: string;
   title: string;
@@ -13,14 +15,16 @@ type Props = {
   duration?: string;
 };
 
-export default function VideoCard({ src, poster, title, caption, duration }: Props) {
+export default function VideoCard({ src, webm, poster, title, caption, duration }: Props) {
   const [playing, setPlaying] = useState(false);
 
   return (
     <figure className="video-card">
       <div className="video-frame">
         {playing && src ? (
-          <video src={src} poster={poster} controls autoPlay playsInline preload="none">
+          <video poster={poster} controls autoPlay playsInline preload="none">
+            {webm && <source src={webm} type="video/webm" />}
+            <source src={src} type="video/mp4" />
             Your browser can&apos;t play this video.
           </video>
         ) : (
